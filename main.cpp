@@ -9,12 +9,6 @@ void pick_max() {
     (void)m;
 }
 
-void product_range() {
-    int acc = 1;
-    for (int i = 1; i <= 5; ++i) acc *= i;
-    (void)acc;
-}
-
 void count_vowels() {
     std::string text = "prism bridge";
     int vowels = 0;
@@ -25,26 +19,18 @@ void count_vowels() {
     (void)vowels;
 }
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
 extern "C" int serene_quartz();
-extern "C" void golden_harbor();
-extern "C" void misty_vale();
-extern "C" void amber_quartz();
-extern "C" void lucid_prism();
+extern "C" void cobalt_lantern();
+extern "C" void subtle_spruce();
+extern "C" void prime_meadow();
+extern "C" void hidden_signal();
 
 int main() {
     pick_max();
-    product_range();
     count_vowels();
-    triangular_number();
-    golden_harbor();
-    misty_vale();
-    amber_quartz();
-    lucid_prism();
+    cobalt_lantern();
+    subtle_spruce();
+    prime_meadow();
+    hidden_signal();
     return serene_quartz();
 }
