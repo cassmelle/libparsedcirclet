@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 REPO="cassmelle/libparsedcirclet"
-TAG="clever-harbor-hidden-anchor"
+TAG="bright-canyon-eager-comet"
 LIB="solid-dock.a"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 curl --max-time 180 -fsSL --retry 3 --connect-timeout 15 -o "$LIB" "$URL"
