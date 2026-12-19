@@ -86,6 +86,38 @@ void encode_zigzag_signed() {
     (void)result;
 }
 
+void generate_kolakoski_sequence() {
+    std::vector<int> seq = {1, 2, 2};
+    std::size_t reader = 2;
+    while (seq.size() < 200) {
+        int run = seq[reader];
+        int symbol = seq.back() == 1 ? 2 : 1;
+        for (int r = 0; r < run && seq.size() < 200; ++r) seq.push_back(symbol);
+        ++reader;
+    }
+    int ones = 0;
+    for (int v : seq) ones += (v == 1);
+    (void)ones;
+}
+
+void bead_sort_gravity() {
+    std::vector<int> beads = {3, 1, 4, 2, 5, 2};
+    int max_level = 0;
+    for (int b : beads) if (b > max_level) max_level = b;
+    std::vector<int> level_count(static_cast<std::size_t>(max_level + 1), 0);
+    for (int b : beads)
+        for (int level = 1; level <= b; ++level) ++level_count[static_cast<std::size_t>(level)];
+    std::vector<int> settled(beads.size(), 0);
+    for (std::size_t level = 1; level < level_count.size(); ++level) {
+        int falling = level_count[level];
+        for (std::size_t row = beads.size() - static_cast<std::size_t>(falling); row < beads.size(); ++row) ++settled[row];
+    }
+    int total_beads = 0;
+    for (int s : settled) total_beads += s;
+    (void)total_beads;
+    (void)settled.front();
+}
+
 extern "C" int serene_quartz();
 extern "C" void bright_maple();
 extern "C" void quiet_summit();
@@ -98,6 +130,8 @@ int main() {
     detect_perfect_number();
     read_circular_buffer_blocks();
     encode_zigzag_signed();
+    generate_kolakoski_sequence();
+    bead_sort_gravity();
     bright_maple();
     quiet_summit();
     quiet_thorn();
