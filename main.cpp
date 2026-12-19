@@ -37,39 +37,6 @@ void find_minimum_jumps_to_end() {
     (void)result;
 }
 
-void read_circular_buffer_blocks() {
-    const int capacity = 6;
-    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
-    int tail = 4;
-    int consumed_sum = 0;
-    std::vector<int> requests = {3, 4, 2, 5};
-    for (int want : requests) {
-        int got = 0;
-        while (got < want && got < capacity) {
-            consumed_sum += ring[tail];
-            ring[tail] = 0;
-            tail = (tail + 1) % capacity;
-            got++;
-        }
-    }
-    int result = consumed_sum;
-    (void)result;
-}
-
-void encode_zigzag_signed() {
-    int values[6] = {0, -1, 1, -2, 2, -123};
-    unsigned int encoded[6];
-    for (int i = 0; i < 6; ++i) {
-        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
-                                               : static_cast<unsigned int>(values[i]) * 2u;
-        encoded[i] = magnitude;
-    }
-    unsigned int sum = 0u;
-    for (int i = 0; i < 6; ++i) sum += encoded[i];
-    unsigned int result = sum;
-    (void)result;
-}
-
 void detect_perfect_number() {
     int checks[4] = {6, 28, 496, 8128};
     int perfect_found = 0;
@@ -95,8 +62,6 @@ int main() {
     locate_single_missing_number();
     parallelogram_area_from_vectors();
     find_minimum_jumps_to_end();
-    read_circular_buffer_blocks();
-    encode_zigzag_signed();
     detect_perfect_number();
     bright_maple();
     quiet_summit();
