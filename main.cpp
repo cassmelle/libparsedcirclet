@@ -56,6 +56,36 @@ void read_circular_buffer_blocks() {
     (void)result;
 }
 
+void encode_zigzag_signed() {
+    int values[6] = {0, -1, 1, -2, 2, -123};
+    unsigned int encoded[6];
+    for (int i = 0; i < 6; ++i) {
+        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
+                                               : static_cast<unsigned int>(values[i]) * 2u;
+        encoded[i] = magnitude;
+    }
+    unsigned int sum = 0u;
+    for (int i = 0; i < 6; ++i) sum += encoded[i];
+    unsigned int result = sum;
+    (void)result;
+}
+
+void detect_perfect_number() {
+    int checks[4] = {6, 28, 496, 8128};
+    int perfect_found = 0;
+    for (int n : checks) {
+        int sum = 0;
+        for (int d = 1; d * d <= n; ++d) {
+            if (n % d != 0) continue;
+            if (d < n) sum += d;
+            int other = n / d;
+            if (other != d && other < n) sum += other;
+        }
+        if (sum == n) ++perfect_found;
+    }
+    (void)perfect_found;
+}
+
 extern "C" int serene_quartz();
 extern "C" void bright_maple();
 extern "C" void quiet_summit();
@@ -66,20 +96,10 @@ int main() {
     parallelogram_area_from_vectors();
     find_minimum_jumps_to_end();
     read_circular_buffer_blocks();
+    encode_zigzag_signed();
+    detect_perfect_number();
     bright_maple();
     quiet_summit();
     quiet_thorn();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
-    return serene_quartz();
     return serene_quartz();
 }
